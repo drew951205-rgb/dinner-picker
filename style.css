@@ -1,0 +1,73 @@
+body {
+  /* 你的圖片路徑 */
+  background-image: url("/src/images (1).png");
+
+  /* 💡 改成左邊垂直置中 (圖片會靠左) */
+  background-position: left center;
+
+  /* 💡 保持這行，防止圖片重複 */
+  background-repeat: no-repeat;
+
+  /* 💡 保持這行，讓圖片撐滿螢幕 */
+  background-size: cover;
+
+  /* 💡 讓背景固定住 */
+  background-attachment: fixed;
+
+  /* 原本的排版設定 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+/* 假設你的主要卡片叫 .container */
+.container {
+  /* 原本的設定 */
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 90%;
+  border: 2px solid #ffdde1;
+
+  /* ✨ 核心修正：讓卡片往右移，騰出左邊空間 */
+  /* 建議設定 20% 到 30% 之間，看你的圖片大小 */
+  margin-left: 25%;
+
+  /* 💡 為了防止在手機上卡片變得太窄或擠在一起，加上這一行 */
+  box-sizing: border-radius;
+}
+
+/* 📱 手機版 RWD 優化：在窄螢幕上讓卡片回到中間 */
+@media (max-width: 768px) {
+  .container {
+    margin-left: 0; /* 手機上靠左會擋到小狗，所以回到中間 */
+    width: 90%; /* 保持寬度 */
+  }
+}
+
+#result {
+  font-size: 3rem;
+  color: #e91e63;
+  margin: 30px 0;
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 1.2rem;
+  background-color: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #f50057;
+  transform: scale(1.05);
+}
